@@ -24,6 +24,20 @@ git branch -M main
 git status -sb
 
 ------------------------------------------------------------
+11) Add files to .gitignore (so Git stops tracking temp/reference files)
+------------------------------------------------------------
+# Check if .gitignore exists in repo root
+ls
+
+# If .gitignore does not exist, create it
+New-Item -Path ".gitignore" -ItemType File
+
+# Add ignore rules (examples)
+Add-Content .gitignore ".clasp.json"
+Add-Content .gitignore "*.log"
+Add-Content .gitignore ".env"
+
+------------------------------------------------------------
 4) Initial commit
 ------------------------------------------------------------
 git add .
@@ -119,7 +133,22 @@ Examples we used:
 - New + updated files: hd-export-extension/background.js, manifest.json, popup.js,
   csvExtractor.js, domExtractor.js, extractorIndex.js, pdfProcessor.js
 - Commit: 7c6c892 - "Add CSV/DOM/PDF extractors and update background logic"
-- Push: git push (from main to origin/main)*  
+- Push: git push (from main to origin/main)
 
 
-   
+
+# Check status
+git status --short
+
+# Important: if file was already tracked, remove it from git index (keeps local file)
+git rm --cached "DOM Structure.txt"
+
+# Stage and commit only .gitignore update (and untrack change if used)
+git add .gitignore
+git add -u
+git commit -m "Update gitignore rules"
+git push
+
+# Verify ignored file no longer appears in git status as untracked
+git status -sb
+
