@@ -121,7 +121,5 @@ Examples we used:
 - Commit: 7c6c892 - "Add CSV/DOM/PDF extractors and update background logic"
 - Push: git push (from main to origin/main)*  
 
-#Clasp tutorial 
-Create the google spreadsheet, goto extensions and click on "google app script", switch tab to the google app script page and copy the script id.
-On your local folder type
+
    
