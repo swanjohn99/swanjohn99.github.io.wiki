@@ -60,6 +60,8 @@
 </code></pre>
 <h3>Add patterns</h3>
 <p>Open the file and add filenames or folder names, one per line (e.g., <code>.env</code>, <code>node_modules/</code>, <code>*.log</code>).</p>
+<p>"folder_name/" | Out-File -FilePath .gitignore -Append -Encoding utf8</p>
+<p>Get-Content .gitignore</p>
 <h3>Remove tracked files</h3>
 <p>If you accidentally committed a file that should be ignored, remove it from Git's tracking (but keep it on your disk) using:</p>
 <pre><code class="language-bash">git rm --cached &lt;filename&gt;
