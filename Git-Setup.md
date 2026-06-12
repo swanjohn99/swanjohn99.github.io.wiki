@@ -1,112 +1,50 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Project Git Workflow Guide</h1>
-<h2>1. Initial Setup: GitHub CLI</h2>
-<p>The GitHub CLI (<code>gh</code>) is the recommended tool for managing your repository via the command line.</p>
-<h3>Windows</h3>
-<ol>
-<li>Open PowerShell as Administrator.</li>
-<li>Run: <code>winget install --id GitHub.cli</code></li>
-<li>Restart your terminal and run <code>gh --version</code> to verify.</li>
-</ol>
-<h3>Linux (Ubuntu/Debian)</h3>
-<ol>
-<li>
-<p>Add the key:</p>
-<pre><code>curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
-</code></pre>
-</li>
-<li>
-<p>Add the repository:</p>
-<pre><code>echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
-</code></pre>
-</li>
-<li>
-<p>Install:</p>
-<pre><code>sudo apt update &amp;&amp; sudo apt install gh
-</code></pre>
-</li>
-</ol>
-<h3>Authentication</h3>
-<p>Once installed, run this command and follow the interactive prompts:</p>
-<pre><code>gh auth login
-</code></pre>
-<h2>2. Managing .gitignore</h2>
-<p>The <code>.gitignore</code> file tells Git which files to ignore (e.g., secrets, logs, temporary files).</p>
-<ol>
-<li>
-<p><strong>Create the file:</strong> Run <code>touch .gitignore</code> in your project root.</p>
-</li>
-<li>
-<p><strong>Add patterns:</strong> Open the file and add filenames or folder names, one per line.</p>
-</li>
-<li>
-<p><strong>If a file was already tracked:</strong> If you accidentally committed a file that should be ignored, remove it from Git's tracking (but keep it on your disk) using:</p>
-<pre><code>git rm --cached &lt;filename&gt;
-</code></pre>
-</li>
-</ol>
-<h2>3. Daily Development Workflow</h2>
-<p>Since you are working solely on the <code>main</code> branch, follow this cycle:</p>
-<ol>
-<li>
-<p><strong>Check Status:</strong> <code>git status</code></p>
-</li>
-<li>
-<p><strong>Stage Changes:</strong> <code>git add .</code></p>
-</li>
-<li>
-<p><strong>Commit:</strong> <code>git commit -m "Your descriptive message here"</code></p>
-</li>
-<li>
-<p><strong>Push:</strong> <code>git push origin main</code></p>
-</li>
-</ol>
-<h2>4. Removing Files and Directories</h2>
-<ul>
-<li>
-<p><strong>Remove a File:</strong></p>
-<pre><code>git rm &lt;filename&gt;
-git commit -m "Remove &lt;filename&gt;"
-</code></pre>
-</li>
-<li>
-<p><strong>Remove a Directory:</strong></p>
-<pre><code>git rm -r &lt;directory_name&gt;/
-git commit -m "Remove directory &lt;directory_name&gt;"
-</code></pre>
-</li>
-</ul>
-<p><em>Note: If you only want to remove the item from Git (remote) but <strong>keep</strong> the file on your local computer, use the <code>--cached</code> flag (e.g., <code>git rm -r --cached &lt;directory_name&gt;/</code>).</em></p>
-<h2>5. Handling Merge Conflicts</h2>
-<p>If you work on different computers, your local history might get out of sync with GitHub. If <code>git push</code> fails:</p>
-<ol>
-<li>
-<p><strong>Pull the latest:</strong> <code>git pull origin main</code></p>
-</li>
-<li>
-<p><strong>Resolve:</strong> Open conflicted files in your editor, remove the markers (<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>), and choose the code to keep.</p>
-</li>
-<li>
-<p><strong>Finalize:</strong></p>
-<pre><code>git add .
-git commit -m "Resolved merge conflict"
-git push origin main
-</code></pre>
-</li>
-</ol>
-<h2>6. Quick Reference Table</h2>
+Project Git Workflow Guide1. Initial Setup: GitHub CLIThe GitHub CLI (gh) is the recommended tool for managing your repository via the command line.WindowsOpen PowerShell as Administrator.Run: winget install --id GitHub.cliRestart your terminal and run gh --version to verify.Linux (Ubuntu/Debian)Add the key:Bashcurl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+2. **Add the repository:**
+   ```bash
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+Install:Bashsudo apt update && sudo apt install gh
 
-Action | Command
--- | --
-Check Status | git status
-Stage All | git add .
-Commit | git commit -m "Message"
-Push to GitHub | git push origin main
-Pull from GitHub | git pull origin main
-Delete File | git rm <filename>
-Delete Folder | git rm -r <dirname>
+### Authentication
+Once installed, run this command and follow the interactive prompts:
+```bash
+gh auth login
+2. Creating the Remote RepositoryUse these steps to turn your local project folder into a private GitHub repository.Initialize Local Git: In your project root, run:git init -b main2. **Create Private Repo on GitHub:**
+   Run the following command. Replace `<project-name>` with your desired name:
+   ```bash
+   gh repo create <project-name> --private --source=. --remote=origin --push
+--private: Ensures the code isn't public.--source=.: Uses the current folder as the repository content.--remote=origin: Automatically sets up the link to GitHub.--push: Pushes your current files to the new repo immediately.3. Managing .gitignoreThe .gitignore file tells Git which files to ignore (e.g., secrets, logs, temporary files).Create the file: Run touch .gitignore in your project root.Add patterns: Open the file and add filenames or folder names, one per line (e.g., .env, node_modules/, *.log).If a file was already tracked: If you accidentally committed a file that should be ignored, remove it from Git's tracking (but keep it on your disk) using:git rm --cached
+---
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+## 4. Daily Development Workflow
+Since you are working solely on the `main` branch, follow this cycle:
+
+1. **Check Status:** `git status`
+2. **Stage Changes:** `git add .`
+3. **Commit:** `git commit -m "Your descriptive message here"`
+4. **Push:** `git push origin main`
+
+---
+
+## 5. Removing Files and Directories
+*   **Remove a File:**
+    ```bash
+git rm <filename>
+git commit -m "Remove <filename>"
+Remove a Directory:Bashgit rm -r <directory_name>/
+git commit -m "Remove directory <directory_name>"
+
+> **Note:** If you only want to remove the item from GitHub (remote) but **keep** the file on your local computer, use the `--cached` flag (e.g., `git rm -r --cached <directory_name>/`).
+
+---
+
+## 6. Handling Merge Conflicts
+If you work on different computers, your local history might get out of sync. If `git push` fails:
+
+1. **Pull the latest:** `git pull origin main`
+2. **Resolve:** Open conflicted files in your editor, remove the markers (`<<<<<<<`, `=======`, `>>>>>>>`), and choose the code to keep.
+3. **Finalize:**
+   ```bash
+   git add .
+   git commit -m "Resolved merge conflict"
+   git push origin main
+7. Quick Reference TableActionCommandAuthenticate CLIgh auth loginInitialize Local Gitgit init -b mainCreate Private Remotegh repo create <name> --private --source=. --remote=originCheck Statusgit statusStage Allgit add .Commitgit commit -m "Message"Push to GitHubgit push origin mainPull from GitHubgit pull origin mainDelete Filegit rm <filename>Delete Foldergit rm -r <dirname>
