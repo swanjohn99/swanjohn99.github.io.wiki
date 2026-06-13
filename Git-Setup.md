@@ -38,7 +38,9 @@
 <p>Use these steps to turn your local project folder into a private GitHub repository.</p>
 <h3>Initialize Local Git</h3>
 <p>In your project root, run:</p>
-<pre><code class="language-bash">git init -b main
+<pre><code class="language-bash">git init -b main  
+2. Rename local branch to main
+git branch -M main
 </code></pre>
 <h3>Create Private Repo on GitHub</h3>
 <p>Run the following command. Replace <code>&lt;project-name&gt;</code> with your desired name:</p>
