@@ -44,7 +44,7 @@ git branch -M main
 </code></pre>
 <h3>Create Private Repo on GitHub</h3>
 <p>Run the following command. Replace <code>&lt;project-name&gt;</code> with your desired name:</p>
-<pre><code class="language-bash">gh repo create &lt;project-name&gt; --private --source=. --remote=origin --push
+<pre><code class="language-bash">gh repo create &lt;"project-name"&gt; --private --source=. --remote=origin --push
 </code></pre>
 <p><strong>Flags explanation:</strong></p>
 <ul>
