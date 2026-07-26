@@ -34,6 +34,8 @@
 <pre><code class="language-bash">gh auth login
 </code></pre>
 <hr>
+Clone using the full URL:
+gh repo clone https://github.com......
 <h2>2. Creating the Remote Repository</h2>
 <p>Use these steps to turn your local project folder into a private GitHub repository.</p>
 <h3>Initialize Local Git</h3>
