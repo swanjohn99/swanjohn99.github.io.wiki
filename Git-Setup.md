@@ -3,7 +3,7 @@
 <!--StartFragment--><html><head></head><body><h1>Project Git Workflow Guide</h1>
 <h2>1. Initial Setup: GitHub CLI</h2>
 <p>The GitHub CLI (<code>gh</code>) is the recommended tool for managing your repository via the command line.</p>
-<p>winget install --id Git.Git -e --source winget</p>
+
 <h3>Windows</h3>
 <ol>
 <li>Open PowerShell as Administrator</li>
@@ -11,6 +11,9 @@
 <pre><code class="language-powershell">winget install --id GitHub.cli
 </code></pre></li>
 <li>Restart your terminal and run <code>gh --version</code> to verify</li>
+<li>
+<pre><code class="language-powershell">winget install --id Git.Git -e --source winget</code></pre>
+</li>
 </ol>
 <h3>Linux (Ubuntu/Debian)</h3>
 <ol>
