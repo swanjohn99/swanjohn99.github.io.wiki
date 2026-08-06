@@ -40,6 +40,11 @@
 <hr>
 Clone using the full URL:
 gh repo clone https://github.com......
+
+<h2>Setup git
+<p>git config user.name</p>
+<p>git config user.emai</p>
+</h2>
 <h2>2. Creating the Remote Repository</h2>
 <p>Use these steps to turn your local project folder into a private GitHub repository.</p>
 <h3>Initialize Local Git</h3>
